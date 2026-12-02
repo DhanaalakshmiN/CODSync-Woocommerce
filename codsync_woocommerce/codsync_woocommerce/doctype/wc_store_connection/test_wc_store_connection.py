@@ -6,7 +6,7 @@ import frappe
 
 from codsync_woocommerce.tests.doctype_case import DocTypeCase
 
-CONTROLLER = "codsync_woocommerce.codsync_woocommerce.doctype.wc_store_connection.store_connection"
+CONTROLLER = "codsync_woocommerce.codsync_woocommerce.doctype.wc_store_connection.wc_store_connection"
 
 
 class TestStoreConnection(DocTypeCase):
