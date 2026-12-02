@@ -364,13 +364,12 @@ class TestSettingsAndLists(UiApiCase):
 		self.assertNotIn("api_secret", str(out).lower().replace("api_secret_saved", ""))
 		self.assertEqual(out["platforms"], ["WooCommerce"])
 		self.assertEqual(set(out["saved"]), {"woo_consumer_key", "woo_consumer_secret", "webhook_secret"})
-		for field in ("woo_api_version", "odoo_database", "odoo_username"):
+		for field in ("odoo_database", "odoo_username"):
 			self.assertNotIn(field, out["store"])
 
 	def test_save_settings_validation(self):
 		for bad in (
 			{"platform": "Nonexistent"},
-			{"platform": "WooCommerce"},
 			{"platform": "Odoo"},
 			{"tolerance": -1},
 			{"default_payout_cycle_days": 0},

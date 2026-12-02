@@ -39,7 +39,7 @@ class TestOrderIngestion(DocTypeCase):
 		self.assertEqual(api._upsert_order(self.values(), conn), "created")
 		frappe.db.set_value(
 			"WC COD Parcel",
-			"123",
+			self.order_id,
 			{
 				"expected_settlement": 900,
 				"actual_settlement": 850,
