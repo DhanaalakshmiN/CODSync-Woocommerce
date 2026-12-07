@@ -12,6 +12,9 @@ export default createRouter({
 	history: createWebHashHistory(),
 	routes: [
 		page("overview", "/", () => import("./pages/Overview.vue"), "overview"),
+		page("orders", "/orders", () => import("./pages/Orders.vue"), "orders"),
+		page("detail", "/orders/:id", () => import("./pages/OrderDetail.vue"), "orders"),
+		page("shipments", "/shipments", () => import("./pages/Shipments.vue"), "shipments"),
 		{ path: "/:rest(.*)*", redirect: "/" },
 	],
 	scrollBehavior: () => ({ top: 0 }),
