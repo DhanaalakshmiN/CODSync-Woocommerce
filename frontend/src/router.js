@@ -41,6 +41,10 @@ export default createRouter({
 			"settlements",
 			{ pg: "settlements" }
 		),
+		page("exceptions", "/exceptions", () => import("./pages/Exceptions.vue"), "exceptions"),
+		page("couriers", "/couriers", () => import("./pages/Couriers.vue"), "couriers"),
+		page("reports", "/reports", () => import("./pages/Reports.vue"), "reports"),
+		page("settings", "/settings", () => import("./pages/Settings.vue"), "settings"),
 		{ path: "/:rest(.*)*", redirect: "/" },
 	],
 	scrollBehavior: () => ({ top: 0 }),

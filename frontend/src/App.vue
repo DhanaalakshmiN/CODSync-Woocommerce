@@ -195,7 +195,7 @@ watch(
 		<div class="shell">
 			<nav class="side" aria-label="COD Ledger">
 				<router-link
-					v-for="n in nav.filter((item) => item.to === '/' || $router.resolve(item.to).name)"
+					v-for="n in nav"
 					:key="n.key"
 					:to="n.to"
 					:class="['nav', { on: route.meta.nav === n.key }]"
