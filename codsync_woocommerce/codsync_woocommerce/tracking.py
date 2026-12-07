@@ -4,6 +4,8 @@ import frappe
 from frappe import _
 from frappe.utils import add_to_date, now_datetime
 
+from codsync_woocommerce.codsync_woocommerce.compat import get_docs
+
 
 class NotSupported(Exception):
 	"""Adapter cannot provide this capability (e.g. API settlements)."""
@@ -42,7 +44,7 @@ class MockAdapter(BaseAdapter):
 		"""Batch: delivered parcels of this courier that have no settlement yet."""
 		from codsync_woocommerce.codsync_woocommerce.engine import expected_for
 
-		parcels = frappe.get_docs(
+		parcels = get_docs(
 			"WC COD Parcel",
 			filters={
 				"courier": courier,

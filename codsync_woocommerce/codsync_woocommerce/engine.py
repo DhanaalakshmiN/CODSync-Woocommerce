@@ -6,6 +6,7 @@ import frappe
 from frappe import _
 from frappe.utils import add_to_date, flt, get_datetime
 
+from codsync_woocommerce.codsync_woocommerce.compat import get_docs
 from codsync_woocommerce.codsync_woocommerce import disputes
 from codsync_woocommerce.codsync_woocommerce.currency import get_currency_precision
 
@@ -335,7 +336,7 @@ def reconcile_remittance(remittance_name):
 	parcels = (
 		{
 			parcel.name: parcel
-			for parcel in frappe.get_docs("WC COD Parcel", filters={"name": ["in", list(parcel_names)]})
+			for parcel in get_docs("WC COD Parcel", filters={"name": ["in", list(parcel_names)]})
 		}
 		if parcel_names
 		else {}
@@ -1004,7 +1005,7 @@ def recalculate_currency_amounts():
 	from codsync_woocommerce.codsync_woocommerce.currency import get_base_currency
 
 	base = get_base_currency()
-	parcels = frappe.get_docs(
+	parcels = get_docs(
 		"WC COD Parcel",
 		filters={
 			"order_currency": ["not in", ["", base]],
@@ -1015,7 +1016,7 @@ def recalculate_currency_amounts():
 	# Keep the most recently modified line per parcel, as the previous lookup did.
 	latest_lines = {}
 	if parcels:
-		for line in frappe.get_docs(
+		for line in get_docs(
 			"WC Remittance Line",
 			filters={"cod_parcel": ["in", [parcel.name for parcel in parcels]]},
 			order_by="modified desc",
