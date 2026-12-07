@@ -1,0 +1,28 @@
+:root {
+  --woo-purple: #7f54b3;
+  --woo-action: #694195;
+  --woo-dark: #2f2042;
+  --woo-tint: #f1e9fa;
+}
+body, .app { background: #f8f6fb; }
+a, .btn.link { color: var(--woo-action); }
+a:hover { color: var(--woo-dark); }
+.topbar { background: var(--woo-dark); }
+.brand { width: auto; min-width: 200px; }
+.brand small { display: block; color: #e3d5f1; font-size: 11px; font-weight: 500; }
+.logo { background: var(--woo-purple); }
+.search, .store, .ibtn:hover { background: #49335f; border-color: #705488; }
+.avatar { background: #dbc6f1; color: var(--woo-dark); }
+.side { background: #f1ebf7; border-color: #e4d9ee; }
+.nav:hover, .nav.on { background: #fff; color: var(--woo-dark); }
+.nav.on svg { color: var(--woo-action); }
+.btn.pri { background: var(--woo-action); border-color: var(--woo-action); }
+.btn.pri:hover { background: #57337e; border-color: #57337e; }
+.preview-label { color: #fff; background: #573c72; border-radius: 6px; padding: 4px 8px; }
+:focus-visible { outline: 2px solid var(--woo-purple); outline-offset: 2px; }
+@media (max-width: 768px) {
+  .side { flex: 1 1 100%; max-width: none; min-height: 0; flex-direction: row; flex-wrap: wrap; border-right: 0; border-bottom: 1px solid #e4d9ee; }
+  .main { padding: 16px 12px 32px; }
+  .topr { margin-left: 0; }
+}
+.tg input:checked { background: var(--woo-action); }
