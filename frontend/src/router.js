@@ -15,6 +15,32 @@ export default createRouter({
 		page("orders", "/orders", () => import("./pages/Orders.vue"), "orders"),
 		page("detail", "/orders/:id", () => import("./pages/OrderDetail.vue"), "orders"),
 		page("shipments", "/shipments", () => import("./pages/Shipments.vue"), "shipments"),
+		page(
+			"recon",
+			"/reconciliation",
+			() => import("./pages/Reconciliation.vue"),
+			"reconciliation"
+		),
+		page(
+			"settlements",
+			"/settlements",
+			() => import("./pages/Settlements.vue"),
+			"settlements"
+		),
+		page(
+			"settlement-import",
+			"/settlements/import",
+			() => import("./pages/SettlementImport.vue"),
+			"settlements",
+			{ pg: "settlements" }
+		),
+		page(
+			"settlement",
+			"/settlements/:batch",
+			() => import("./pages/SettlementDetail.vue"),
+			"settlements",
+			{ pg: "settlements" }
+		),
 		{ path: "/:rest(.*)*", redirect: "/" },
 	],
 	scrollBehavior: () => ({ top: 0 }),
