@@ -56,6 +56,3 @@ jspm_packages/
 
 # Private project notes (never commit/push)
 docs/PROJECT_CONTEXT.md
-
-# Generated WooCommerce dashboard bundle
-/codsync_woocommerce/public/frontend/
